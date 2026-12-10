@@ -19,6 +19,10 @@ manifold-constrained optimization.
   <a href="https://github.com/VeryMath/AI4Math-Optimization"><img alt="GitHub stars" src="https://img.shields.io/github/stars/VeryMath/AI4Math-Optimization?style=social"></a>
 </p>
 
+## Changelog
+
+- **2026-12-10** — Corrected SOCP formulations, added verified MIP examples, and standardized Skill display names. [#11](https://github.com/VeryMath/AI4Math-Optimization/pull/11)
+
 ## What This Repository Is
 
 This repository is the AI4Math home for optimization skills. It collects
