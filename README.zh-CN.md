@@ -18,6 +18,10 @@
   <a href="https://github.com/VeryMath/AI4Math-Optimization"><img alt="GitHub Stars" src="https://img.shields.io/github/stars/VeryMath/AI4Math-Optimization?style=social"></a>
 </p>
 
+## 更新记录
+
+- **2026-12-10** — 修正 SOCP 数学模型，补充经过验证的 MIP 示例，统一 Skill 展示名称。 [#11](https://github.com/VeryMath/AI4Math-Optimization/pull/11)
+
 ## 这个仓库是什么
 
 这个仓库是 AI4Math 优化方向的技能入口，收集用于数学规划建模、求解器选择、环境检查、示例适配和优化运行证据报告的技能包。
