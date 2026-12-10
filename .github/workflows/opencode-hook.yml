@@ -32,10 +32,12 @@ jobs:
           tar -xzf .verification/opencode-bin/opencode.tar.gz -C .verification/opencode-bin
       - name: Load the plugin in OpenCode without model credentials
         run: |
-          mkdir -p .verification/opencode-hook
-          printf '{"plugins":[{"package":"%s"}]}\n' "$PWD/hooks/opencode" > .verification/opencode-hook/opencode.json
+          mkdir -p .verification/opencode-config .verification/opencode-hook
+          export OPENCODE_CONFIG_DIR="$PWD/.verification/opencode-config"
+          printf '{"plugins":[{"package":"%s"}]}\n' "$PWD/hooks/opencode" > "$OPENCODE_CONFIG_DIR/opencode.json"
           host="$PWD/.verification/opencode-bin/opencode"
           "$host" --version
           cd .verification/opencode-hook
-          "$host" plugin list --standalone | tee plugins.txt
+          git init -b main
+          "$host" plugin list --standalone --print-logs | tee plugins.txt
           grep -F 'verymath.skill-version' plugins.txt
