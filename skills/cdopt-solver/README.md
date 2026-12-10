@@ -2,7 +2,7 @@
 
 Chinese guide: [README.zh-CN.md](README.zh-CN.md)
 
-`cdopt-optimization` helps a coding agent model and validate CDOpt or manifold-constrained optimization tasks.
+`cdopt-solver` helps a coding agent model and validate CDOpt or manifold-constrained optimization tasks.
 
 ## When To Use It
 
@@ -22,7 +22,7 @@ The agent should produce modeling checkpoints, generated runners, solver summari
 Copy this to your coding agent:
 
 ```text
-Please install the `cdopt-optimization` skill from https://github.com/VeryMath/AI4Math-Optimization.git. Read the package `SKILL.md`, install the declared Skill entrypoint, verify that `$cdopt-optimization` is discoverable, and tell me whether I need to restart the agent.
+Please install the `cdopt-solver` skill from https://github.com/VeryMath/AI4Math-Optimization.git. Read the package `SKILL.md`, install the declared Skill entrypoint, verify that `$cdopt-solver` is discoverable, and tell me whether I need to restart the agent.
 ```
 
 If you already have this skill repository locally, replace the repository URL
@@ -37,7 +37,7 @@ Use this repository's CDOpt workflow.
 Read:
 - AGENTS.md
 - SKILL.md
-- skills/cdopt-optimization/SKILL.md
+- skills/cdopt-solver/SKILL.md
 
 Goal:
 <describe the manifold-constrained optimization task>
@@ -52,7 +52,7 @@ Constraints:
 Manifold optimization workflows are easy to get almost right. A solver script
 can run while the manifold shape is wrong, the backend is mismatched, the
 gradient is not the one implied by the model, or two methods are compared under
-different seeds and stopping rules. `cdopt-optimization` gives coding agents a compact
+different seeds and stopping rules. `cdopt-solver` gives coding agents a compact
 protocol for avoiding those failures.
 
 It provides:
@@ -76,7 +76,7 @@ does not belong.
 
 ## Evidence-First Workflow
 
-`cdopt-optimization` starts each task by creating a dedicated workspace under
+`cdopt-solver` starts each task by creating a dedicated workspace under
 `outputs/{run_id}/`. Modeling checkpoints, generated code, logs, JSON results,
 comparison tables, and final summaries for that task stay inside this
 workspace, so evidence is not scattered across the repository.
@@ -161,7 +161,7 @@ approval. They are not treated as smoke tests.
 After installation, open a fresh chat and paste:
 
 ```text
-Use $cdopt-optimization.
+Use $cdopt-solver.
 ```
 
 The skill first asks only for the interaction language:
@@ -191,12 +191,12 @@ mathematical/numerical claims.
 ## Repository Layout
 
 ```text
-skills/cdopt-optimization/
+skills/cdopt-solver/
 ├── SKILL.md                              # Skill instructions
 ├── agents/openai.yaml                    # agent interface metadata
 ├── references/
 │   ├── INDEX.md                          # progressive-disclosure navigation
-│   ├── example_prompts.md                # ready-to-paste $cdopt-optimization prompts
+│   ├── example_prompts.md                # ready-to-paste $cdopt-solver prompts
 │   ├── cdopt_official_examples.md        # implementation templates
 │   ├── few_shots/cdopt_official_pairs.md # official problem-code pairs
 │   └── problem-descriptions/             # local Problem Description cards
@@ -211,18 +211,18 @@ skills/cdopt-optimization/
 
 ```bash
 # Safe dependency probe: no install, no solver run
-python3 skills/cdopt-optimization/scripts/check_cdopt_environment.py --json
+python3 skills/cdopt-solver/scripts/check_cdopt_environment.py --json
 
 # Generate the tiny deterministic Stiefel dictionary-learning runner
-python3 skills/cdopt-optimization/scripts/write_stiefel_dictionary_runner.py \
+python3 skills/cdopt-solver/scripts/write_stiefel_dictionary_runner.py \
   --output-dir .local/cdopt-runs/dictionary_learning_torch_scipy
 
 # Generate the tiny PyTorch constrained-layer training runner
-python3 skills/cdopt-optimization/scripts/write_constrained_layer_runner.py \
+python3 skills/cdopt-solver/scripts/write_constrained_layer_runner.py \
   --output-dir .local/cdopt-runs/constrained_layer_torch
 
 # Generate the tiny PyTorch RNN/LSTM training runner
-python3 skills/cdopt-optimization/scripts/write_constrained_rnn_runner.py \
+python3 skills/cdopt-solver/scripts/write_constrained_rnn_runner.py \
   --output-dir .local/cdopt-runs/constrained_rnn_torch
 ```
 

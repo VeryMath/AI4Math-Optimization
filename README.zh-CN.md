@@ -20,7 +20,7 @@
 
 ## 更新记录
 
-- **2026-12-10** — 修正 SOCP 数学模型，补充经过验证的 MIP 示例，统一 Skill 展示名称。 [#11](https://github.com/VeryMath/AI4Math-Optimization/pull/11)
+- **2026-12-10** — 修正 SOCP 数学模型，补充经过验证的 MIP 示例，统一求解类 Skill 的目录与调用名称。 [#11](https://github.com/VeryMath/AI4Math-Optimization/pull/11)
 
 ## 这个仓库是什么
 
@@ -30,18 +30,18 @@
 
 ## 技能包
 
-展示名称描述数学任务；代码格式标注的 Skill ID 保持原有安装与调用路径。
+每个 Skill 的目录名与 `SKILL.md` 中的 `name` 一致；求解类统一使用 `-solver` 后缀，环境配置使用 `solver-setup`。
 
 | 包 | 适用任务 | 入口 |
 | --- | --- | --- |
-| [CDOpt 流形优化](skills/cdopt-optimization/) · `cdopt-optimization` | CDOpt 和流形约束优化建模、验证、runner 生成和证据报告。 | [`README`](skills/cdopt-optimization/README.md) · [`SKILL`](skills/cdopt-optimization/SKILL.md) |
-| [混合整数规划求解（MIP）](skills/mixed-integer-programming/) · `mixed-integer-programming` | 含 binary、integer 和 continuous 变量的 MILP/MIP 建模。 | [`README`](skills/mixed-integer-programming/README.md) · [`SKILL`](skills/mixed-integer-programming/SKILL.md) |
-| [二阶锥规划求解（SOCP）](skills/second-order-cone-programming/) · `second-order-cone-programming` | SOCP 建模和基于 cvxpy 的锥优化求解流程。 | [`README`](skills/second-order-cone-programming/README.md) · [`SKILL`](skills/second-order-cone-programming/SKILL.md) |
-| [优化求解器配置](skills/or-solver/) · `or-solver` | 为已指定的求解器检查 Python 依赖、安装软件包、配置许可证和环境变量，并排查配置错误。 | [`README`](skills/or-solver/README.md) · [`SKILL`](skills/or-solver/SKILL.md) |
-| [凸二次规划求解（OSQP）](skills/osqp-solver/) · `osqp-solver` | 面向连续凸 QP 的 OSQP 建模、重复求解、状态门槛与独立验证。 | [`README`](skills/osqp-solver/README.zh-CN.md) · [`SKILL`](skills/osqp-solver/SKILL.md) |
-| [优化问题建模（OptSkills）](skills/optskills/) · `optskills` | 独立选择和使用 OptSkills 已发布的 103 个优化问题原型知识卡，并支持显式的上游更新。 | [`README`](skills/optskills/README.zh-CN.md) · [`SKILL`](skills/optskills/SKILL.md) |
+| [`cdopt-solver`](skills/cdopt-solver/) | CDOpt 和流形约束优化建模、验证、runner 生成和证据报告。 | [`README`](skills/cdopt-solver/README.md) · [`SKILL`](skills/cdopt-solver/SKILL.md) |
+| [`mip-solver`](skills/mip-solver/) | 含 binary、integer 和 continuous 变量的 MILP/MIP 建模。 | [`README`](skills/mip-solver/README.md) · [`SKILL`](skills/mip-solver/SKILL.md) |
+| [`socp-solver`](skills/socp-solver/) | SOCP 建模和基于 cvxpy 的锥优化求解流程。 | [`README`](skills/socp-solver/README.md) · [`SKILL`](skills/socp-solver/SKILL.md) |
+| [`solver-setup`](skills/solver-setup/) | 为已指定的求解器检查 Python 依赖、安装软件包、配置许可证和环境变量，并排查配置错误。 | [`README`](skills/solver-setup/README.md) · [`SKILL`](skills/solver-setup/SKILL.md) |
+| [`osqp-solver`](skills/osqp-solver/) | 面向连续凸 QP 的 OSQP 建模、重复求解、状态门槛与独立验证。 | [`README`](skills/osqp-solver/README.zh-CN.md) · [`SKILL`](skills/osqp-solver/SKILL.md) |
+| [`optskills`](skills/optskills/) | 独立选择和使用 OptSkills 已发布的 103 个优化问题原型知识卡，并支持显式的上游更新。 | [`README`](skills/optskills/README.zh-CN.md) · [`SKILL`](skills/optskills/SKILL.md) |
 
-`optskills` 可独立用于建模和求解。用户或建模任务选定求解器后，需要安装依赖或配置许可证时，由 `or-solver` 配置这个指定目标。
+`optskills` 可独立用于建模和求解。用户或建模任务选定求解器后，需要安装依赖或配置许可证时，由 `solver-setup` 配置这个指定目标。
 
 ## 安装
 
@@ -53,10 +53,10 @@
 仓库：https://github.com/VeryMath/AI4Math-Optimization.git
 分支：main
 Skill 路径：
-- skills/cdopt-optimization
-- skills/mixed-integer-programming
-- skills/second-order-cone-programming
-- skills/or-solver
+- skills/cdopt-solver
+- skills/mip-solver
+- skills/socp-solver
+- skills/solver-setup
 - skills/osqp-solver
 - skills/optskills
 
@@ -75,15 +75,21 @@ Codex 风格本地 discovery 的手工 fallback：
 git clone https://github.com/VeryMath/AI4Math-Optimization.git
 cd AI4Math-Optimization
 mkdir -p ~/.codex/skills
-ln -s "$PWD/skills/cdopt-optimization" ~/.codex/skills/cdopt-optimization
-ln -s "$PWD/skills/mixed-integer-programming" ~/.codex/skills/mixed-integer-programming
-ln -s "$PWD/skills/second-order-cone-programming" ~/.codex/skills/second-order-cone-programming
-ln -s "$PWD/skills/or-solver" ~/.codex/skills/or-solver
+ln -s "$PWD/skills/cdopt-solver" ~/.codex/skills/cdopt-solver
+ln -s "$PWD/skills/mip-solver" ~/.codex/skills/mip-solver
+ln -s "$PWD/skills/socp-solver" ~/.codex/skills/socp-solver
+ln -s "$PWD/skills/solver-setup" ~/.codex/skills/solver-setup
 ln -s "$PWD/skills/osqp-solver" ~/.codex/skills/osqp-solver
 ln -s "$PWD/skills/optskills" ~/.codex/skills/optskills
 ```
 
 如果你的 agent 使用别的本地 Skill 目录，把 `~/.codex/skills` 替换成对应配置路径。
+
+### 旧版 Skill 迁移
+
+旧名称与新名称：`cdopt-optimization` → `cdopt-solver`，`mixed-integer-programming` → `mip-solver`，`second-order-cone-programming` → `socp-solver`，`or-solver` → `solver-setup`。`osqp-solver` 和 `optskills` 保持不变。
+
+已安装旧版 Skill 的用户，请移除旧版对应的安装链接或目录，再按上面的新名称重新安装，并重新加载 Agent 的 Skill 列表。不要删除用户项目或求解器环境。
 
 ## 快速开始
 
@@ -97,13 +103,13 @@ cd AI4Math-Optimization
 用户或建模任务已经选定求解器后，环境配置从这里开始：
 
 ```text
-skills/or-solver/SKILL.md
+skills/solver-setup/SKILL.md
 ```
 
 LP 建模从 `skills/optskills/SKILL.md` 开始；MIP 和 SOCP 专项工作流请进入 `skills/` 下对应包。CDOpt 或流形约束优化从这里开始：
 
 ```text
-skills/cdopt-optimization/SKILL.md
+skills/cdopt-solver/SKILL.md
 ```
 
 连续凸 QP 与 OSQP workflow 从这里开始：
@@ -126,12 +132,12 @@ AI4Math-Optimization/
 ├── README.zh-CN.md
 ├── SKILL.md
 └── skills/
-    ├── cdopt-optimization/
-    ├── mixed-integer-programming/
-    ├── or-solver/
+    ├── cdopt-solver/
+    ├── mip-solver/
+    ├── solver-setup/
     ├── osqp-solver/
     ├── optskills/
-    └── second-order-cone-programming/
+    └── socp-solver/
 ```
 
 求解器示例、脚本、references 和生成的运行证据应放在所属技能包内。

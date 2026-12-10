@@ -8,10 +8,10 @@ ROOT = Path(__file__).resolve().parents[1]
 class CdoptSkillShapeTests(unittest.TestCase):
     def test_public_docs_use_portable_smoke_test_paths(self):
         files = [
-            ROOT / "skills" / "cdopt-optimization" / "README.md",
-            ROOT / "skills" / "cdopt-optimization" / "README.zh-CN.md",
-            ROOT / "skills" / "cdopt-optimization" / "SKILL.md",
-            ROOT / "skills" / "cdopt-optimization" / "references" / "INDEX.md",
+            ROOT / "skills" / "cdopt-solver" / "README.md",
+            ROOT / "skills" / "cdopt-solver" / "README.zh-CN.md",
+            ROOT / "skills" / "cdopt-solver" / "SKILL.md",
+            ROOT / "skills" / "cdopt-solver" / "references" / "INDEX.md",
         ]
 
         for path in files:
@@ -32,7 +32,7 @@ class CdoptSkillShapeTests(unittest.TestCase):
         self.assertIn('testpaths = ["tests"]', text)
 
     def test_license_and_acknowledgment_are_visible(self):
-        readme = (ROOT / "skills" / "cdopt-optimization" / "README.md").read_text(encoding="utf-8")
+        readme = (ROOT / "skills" / "cdopt-solver" / "README.md").read_text(encoding="utf-8")
         license_text = (ROOT / "LICENSE").read_text(encoding="utf-8")
 
         self.assertIn("## Acknowledgments", readme)

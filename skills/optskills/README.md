@@ -42,9 +42,9 @@ for a complete walkthrough.
 
 The user or OptSkills chooses the solver. For missing dependencies or license
 errors, pass that solver, its interface, and the target Python environment to
-the separate [or-solver](../or-solver/SKILL.md) Skill. It configures that target;
+the separate [solver-setup](../solver-setup/SKILL.md) Skill. It configures that target;
 OptSkills then continues solving. Environment support is optional; installing
-OptSkills alone does not install or-solver.
+OptSkills alone does not install solver-setup.
 
 ## Updates
 
@@ -57,7 +57,7 @@ Use this prompt only when an upstream update is wanted:
 Raw cards may contain placeholders or unverified examples. Being installed,
 loaded, solved, and checked are different claims; report each state separately.
 Problem modeling stays in this package, with optional environment support from
-or-solver. The upstream training, agent, chat, and embedding system is not required.
+solver-setup. The upstream training, agent, chat, and embedding system is not required.
 
 ## License and sources
 

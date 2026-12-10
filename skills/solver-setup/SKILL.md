@@ -1,5 +1,5 @@
 ---
-name: or-solver
+name: solver-setup
 description: >-
   Configure the Python environment for a solver already specified by the user
   or a modeling skill. Check the target interpreter and dependencies, install

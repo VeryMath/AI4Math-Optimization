@@ -8,7 +8,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPTS = ROOT / "skills" / "cdopt-optimization" / "scripts"
+SCRIPTS = ROOT / "skills" / "cdopt-solver" / "scripts"
 GENERATORS = (
     ("write_constrained_layer_runner.py", "run_constrained_layer.py", "--steps"),
     ("write_constrained_rnn_runner.py", "run_constrained_rnn.py", "--steps"),
