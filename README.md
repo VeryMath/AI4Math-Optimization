@@ -21,7 +21,7 @@ manifold-constrained optimization.
 
 ## Changelog
 
-- **2026-12-10** — Add Git Tree SHA version checks, local-change protection, task version records, and CI validation for Skills.
+- **2026-12-10** — Add a host-independent Skill Version Check Protocol with Git Tree SHA update checks, local-change protection, research task version records, and CI validation.
 - **2026-12-10** — Corrected SOCP formulations, added verified MIP examples, and standardized solver Skill directory and invocation names. [#11](https://github.com/VeryMath/AI4Math-Optimization/pull/11) · [#12](https://github.com/VeryMath/AI4Math-Optimization/pull/12)
 
 ## What This Repository Is
@@ -165,6 +165,8 @@ generated solver logs with sensitive data, or local run outputs. Public examples
 should include source notes for benchmark data and be safe to redistribute.
 
 
-## Skill Version Maintenance
+## Skill Version Check Protocol
+
+Codex, OpenCode, and other coding agents follow the version-check instructions in `SKILL.md` and run the shared checker on first use of a Skill in each research task. No Skillshare installation, agent plugin, or native hook configuration is required. This instruction-based protocol does not guarantee host-enforced invocation; report a version check only when the checker returns a result.
 
 Keep the full Git checkout and existing linked installation; Python 3.10+ and Git are sufficient. The shared checker is `scripts/check_skill_version.py`. Pass the absolute Skill path and a task-specific record directory outside the installed checkout. Checking fetches Git objects without changing working files; update only with approval, and keep the selected version fixed during the task. Isolated Skill copies or archives without Git history cannot establish a source version. Add a dated one-sentence changelog entry to each root README when changing Skills. Run `python -B scripts/test_skill_version.py` and `python -B scripts/check_skill_version.py --validate` to validate maintenance.
