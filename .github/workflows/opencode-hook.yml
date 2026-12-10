@@ -1,0 +1,35 @@
+name: OpenCode version hook
+
+on:
+  pull_request:
+    paths:
+      - 'hooks/opencode/**'
+      - '.github/workflows/opencode-hook.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'hooks/opencode/**'
+      - '.github/workflows/opencode-hook.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  hook-load:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check JavaScript syntax
+        run: node --check hooks/opencode/index.js
+      - name: Install target OpenCode host
+        run: npm install -g opencode-ai@2.5.0
+      - name: Load the plugin in OpenCode without model credentials
+        run: |
+          mkdir -p .verification/opencode-hook/.opencode/plugins
+          ln -s "$PWD/hooks/opencode" .verification/opencode-hook/.opencode/plugins/verymath-version
+          cd .verification/opencode-hook
+          opencode plugin list --standalone | tee plugins.txt
+          grep -F 'verymath.skill-version' plugins.txt

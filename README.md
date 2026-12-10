@@ -21,6 +21,7 @@ manifold-constrained optimization.
 
 ## Changelog
 
+- **2026-12-10** — Add an optional native OpenCode V2 Skill version-check hook.
 - **2026-12-10** — Add Git Tree SHA version checks, local-change protection, task version records, and CI validation for Skills.
 - **2026-12-10** — Corrected SOCP formulations, added verified MIP examples, and standardized solver Skill directory and invocation names. [#11](https://github.com/VeryMath/AI4Math-Optimization/pull/11) · [#12](https://github.com/VeryMath/AI4Math-Optimization/pull/12)
 
@@ -168,3 +169,5 @@ should include source notes for benchmark data and be safe to redistribute.
 ## Skill Version Maintenance
 
 Keep the full Git checkout and existing linked installation; Python 3.10+ and Git are sufficient. The shared checker is `scripts/check_skill_version.py`. Pass the absolute Skill path and a task-specific record directory outside the installed checkout. Checking fetches Git objects without changing working files; update only with approval, and keep the selected version fixed during the task. Isolated Skill copies or archives without Git history cannot establish a source version. Add a dated one-sentence changelog entry to each root README when changing Skills. Run `python -B scripts/test_skill_version.py` and `python -B scripts/check_skill_version.py --validate` to validate maintenance.
+
+OpenCode V2 users can optionally enable automatic checks using the [native hook setup guide](hooks/opencode/README.md), without installing a Skill manager.
