@@ -30,14 +30,16 @@ package that matches the problem class.
 
 ## Skill Packages
 
+Display names describe the mathematical task; the code-formatted IDs remain the stable installation and invocation paths.
+
 | Package | Use it for | Start here |
 | --- | --- | --- |
-| [`cdopt-optimization`](skills/cdopt-optimization/) | CDOpt and manifold-constrained optimization modeling, validation, runner generation, and evidence reports. | [`README`](skills/cdopt-optimization/README.md) · [`SKILL`](skills/cdopt-optimization/SKILL.md) |
-| [`mixed-integer-programming`](skills/mixed-integer-programming/) | MILP/MIP modeling with binary, integer, and continuous decision variables. | [`README`](skills/mixed-integer-programming/README.md) · [`SKILL`](skills/mixed-integer-programming/SKILL.md) |
-| [`second-order-cone-programming`](skills/second-order-cone-programming/) | SOCP modeling and cvxpy-based conic solver workflows. | [`README`](skills/second-order-cone-programming/README.md) · [`SKILL`](skills/second-order-cone-programming/SKILL.md) |
-| [`or-solver`](skills/or-solver/) | Python dependencies, installation, licenses, environment variables, and setup troubleshooting for a specified solver. | [`README`](skills/or-solver/README.md) · [`SKILL`](skills/or-solver/SKILL.md) |
-| [`osqp-solver`](skills/osqp-solver/) | OSQP modeling, repeated solves, status gates, and independent verification for continuous convex QPs. | [`README`](skills/osqp-solver/README.md) · [`SKILL`](skills/osqp-solver/SKILL.md) |
-| [`optskills`](skills/optskills/) | Standalone selection and use of 103 released OptSkills problem-archetype cards, with explicit upstream updates. | [`README`](skills/optskills/README.md) · [`SKILL`](skills/optskills/SKILL.md) |
+| [CDOpt Manifold Optimization](skills/cdopt-optimization/) · `cdopt-optimization` | CDOpt and manifold-constrained optimization modeling, validation, runner generation, and evidence reports. | [`README`](skills/cdopt-optimization/README.md) · [`SKILL`](skills/cdopt-optimization/SKILL.md) |
+| [Mixed-Integer Programming Solver (MIP)](skills/mixed-integer-programming/) · `mixed-integer-programming` | MILP/MIP modeling with binary, integer, and continuous decision variables. | [`README`](skills/mixed-integer-programming/README.md) · [`SKILL`](skills/mixed-integer-programming/SKILL.md) |
+| [Second-Order Cone Programming Solver (SOCP)](skills/second-order-cone-programming/) · `second-order-cone-programming` | SOCP modeling and cvxpy-based conic solver workflows. | [`README`](skills/second-order-cone-programming/README.md) · [`SKILL`](skills/second-order-cone-programming/SKILL.md) |
+| [Optimization Solver Setup](skills/or-solver/) · `or-solver` | Python dependencies, installation, licenses, environment variables, and setup troubleshooting for a specified solver. | [`README`](skills/or-solver/README.md) · [`SKILL`](skills/or-solver/SKILL.md) |
+| [Convex QP Solver (OSQP)](skills/osqp-solver/) · `osqp-solver` | OSQP modeling, repeated solves, status gates, and independent verification for continuous convex QPs. | [`README`](skills/osqp-solver/README.md) · [`SKILL`](skills/osqp-solver/SKILL.md) |
+| [Optimization Problem Modeling (OptSkills)](skills/optskills/) · `optskills` | Standalone selection and use of 103 released OptSkills problem-archetype cards, with explicit upstream updates. | [`README`](skills/optskills/README.md) · [`SKILL`](skills/optskills/SKILL.md) |
 
 `optskills` can be used on its own for modeling and solving with an available
 solver. The user or modeling skill chooses the solver; `or-solver` configures
