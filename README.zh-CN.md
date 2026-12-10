@@ -32,7 +32,7 @@
 
 每个 Skill 的目录名与 `SKILL.md` 中的 `name` 一致；求解类统一使用 `-solver` 后缀，环境配置使用 `solver-setup`。
 
-| 包 | 适用任务 | 入口 |
+| Skill&nbsp;名称&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | 适用任务 | 入口 |
 | --- | --- | --- |
 | [`cdopt-solver`](skills/cdopt-solver/) | CDOpt 和流形约束优化建模、验证、runner 生成和证据报告。 | [`README`](skills/cdopt-solver/README.md) · [`SKILL`](skills/cdopt-solver/SKILL.md) |
 | [`mip-solver`](skills/mip-solver/) | 含 binary、integer 和 continuous 变量的 MILP/MIP 建模。 | [`README`](skills/mip-solver/README.md) · [`SKILL`](skills/mip-solver/SKILL.md) |
