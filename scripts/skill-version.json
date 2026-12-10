@@ -1,0 +1,18 @@
+{
+  "repository": "VeryMath/AI4Math-Optimization",
+  "ref": "main",
+  "skills": {
+    "SKILL.md": ".",
+    "skills/cdopt-solver/SKILL.md": "skills/cdopt-solver",
+    "skills/mip-solver/SKILL.md": "skills/mip-solver",
+    "skills/optskills/SKILL.md": "skills/optskills",
+    "skills/osqp-solver/SKILL.md": "skills/osqp-solver",
+    "skills/socp-solver/SKILL.md": "skills/socp-solver",
+    "skills/solver-setup/SKILL.md": "skills/solver-setup"
+  },
+  "dependencies": {},
+  "readmes": [
+    "README.md",
+    "README.zh-CN.md"
+  ]
+}

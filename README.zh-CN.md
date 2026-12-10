@@ -20,6 +20,7 @@
 
 ## 更新记录
 
+- **2026-12-10** — 增加基于 Git Tree SHA 的 Skill 版本检查、本地修改保护、科研任务版本记录及持续集成验证。
 - **2026-12-10** — 修正 SOCP 数学模型，补充经过验证的 MIP 示例，统一求解类 Skill 的目录与调用名称。 [#11](https://github.com/VeryMath/AI4Math-Optimization/pull/11) · [#12](https://github.com/VeryMath/AI4Math-Optimization/pull/12)
 
 ## 这个仓库是什么
@@ -149,3 +150,8 @@ AI4Math-Optimization/
 ## 安全边界
 
 不要提交求解器 license、API key、私有数据集、`.env` 文件、含敏感数据的 solver logs 或本地运行输出。公开示例应包含 benchmark 数据来源说明，并确认可以再分发。
+
+
+## Skill 版本维护
+
+保留完整 Git 仓库并使用原有链接安装方式，Python 3.10+ 和 Git 即可运行检查，无需额外管理工具。版本检查由 `scripts/check_skill_version.py` 提供；使用绝对 Skill 路径与科研任务专用的版本记录目录（位于安装仓库之外）。检查只获取 Git 对象，不修改工作目录；用户批准后才更新，任务开始后保持选定版本。单独复制 Skill 或无 Git 历史的压缩包无法验证来源版本，请保留原始仓库。更新 Skill 时，在中英文 README 各增加一条日期和一句说明，CI 会检查。运行 `python -B scripts/test_skill_version.py` 和 `python -B scripts/check_skill_version.py --validate` 可验证维护机制。
