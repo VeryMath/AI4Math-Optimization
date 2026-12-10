@@ -183,6 +183,8 @@ def check_version(root, config, skill, task_dir=None, pin=False, source_url=None
         local = local_snapshot(root, config, scope)
     except (GitError, OSError, subprocess.TimeoutExpired) as exc:
         result["reason"] = str(exc)
+        if record_path is not None and record_path.exists():
+            result["status"] = "task_version_changed"
         return result
     result["local"] = local
     if record_path is not None and record_path.exists():

@@ -101,6 +101,11 @@ class VersionTests(unittest.TestCase):
         self.commit("Remove Skill")
         self.assertEqual(self.check()["status"], "stale")
 
+    def test_pinned_checkout_becomes_unavailable(self):
+        self.assertTrue(self.check(task=self.task)["pinned"])
+        (self.local / ".git").rename(self.local / ".git-unavailable")
+        self.assertEqual(self.check(task=self.task)["status"], "task_version_changed")
+
     def test_source_without_git_is_unknown(self):
         archive = self.base / "archive"
         archive.mkdir()
