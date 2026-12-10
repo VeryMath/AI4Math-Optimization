@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class DocumentedOptimizationExamples(unittest.TestCase):
     def test_mip_examples(self):
-        source = (ROOT / "skills" / "mixed-integer-programming" / "examples.md").read_text(encoding="utf-8")
+        source = (ROOT / "skills" / "mip-solver" / "examples.md").read_text(encoding="utf-8")
         snippets = [token.content for token in MarkdownIt().parse(source)
                     if token.type == "fence" and token.info.strip() == "python"]
         self.assertEqual(len(snippets), 2)
@@ -17,7 +17,7 @@ class DocumentedOptimizationExamples(unittest.TestCase):
                 exec(compile(snippet, f"mip_example_{index}", "exec"), {})
 
     def test_group_lasso_cone(self):
-        source = (ROOT / "skills" / "second-order-cone-programming" / "examples.md").read_text(encoding="utf-8")
+        source = (ROOT / "skills" / "socp-solver" / "examples.md").read_text(encoding="utf-8")
         snippets = [token.content for token in MarkdownIt().parse(source)
                     if token.type == "fence" and token.info.strip() == "python"
                     and "reference_beta" in token.content]

@@ -1,5 +1,5 @@
 ---
-name: mixed-integer-programming
+name: mip-solver
 description: Models and solves mixed-integer linear programs, including binary, integer, and continuous decision variables with linear objectives and constraints.
 metadata:
   author: "李爽夕"
@@ -24,7 +24,7 @@ metadata:
 
 - [ ] **求解器选择与环境准备**：
   1. 本建模任务先确认问题类型为 MIP/MILP，并明确用户或当前任务已选定的求解器和接口。
-  2. 目标需要安装或配置时，将求解器名称、接口、Python 环境及实际报错交给 `../or-solver/SKILL.md`；该 skill 只配置指定目标。
+  2. 目标需要安装或配置时，将求解器名称、接口、Python 环境及实际报错交给 `../solver-setup/SKILL.md`；该 skill 只配置指定目标。
   3. 配置后由本任务继续求解；配置失败时，由本任务决定下一步，必要时走 GitHub 搜索路径。
 - [ ] 路径判断：用户给的是自然语言、矩阵/JSON、代码，还是要求从 GitHub 找代码。
 - [ ] 符号化：列变量、变量类型、目标、约束和单位。

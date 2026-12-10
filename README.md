@@ -21,7 +21,7 @@ manifold-constrained optimization.
 
 ## Changelog
 
-- **2026-12-10** — Corrected SOCP formulations, added verified MIP examples, and standardized Skill display names. [#11](https://github.com/VeryMath/AI4Math-Optimization/pull/11)
+- **2026-12-10** — Corrected SOCP formulations, added verified MIP examples, and standardized solver Skill directory and invocation names. [#11](https://github.com/VeryMath/AI4Math-Optimization/pull/11)
 
 ## What This Repository Is
 
@@ -34,19 +34,19 @@ package that matches the problem class.
 
 ## Skill Packages
 
-Display names describe the mathematical task; the code-formatted IDs remain the stable installation and invocation paths.
+Each Skill directory matches the `name` in its `SKILL.md`; solver Skills use the `-solver` suffix, and environment setup uses `solver-setup`.
 
 | Package | Use it for | Start here |
 | --- | --- | --- |
-| [CDOpt Manifold Optimization](skills/cdopt-optimization/) · `cdopt-optimization` | CDOpt and manifold-constrained optimization modeling, validation, runner generation, and evidence reports. | [`README`](skills/cdopt-optimization/README.md) · [`SKILL`](skills/cdopt-optimization/SKILL.md) |
-| [Mixed-Integer Programming Solver (MIP)](skills/mixed-integer-programming/) · `mixed-integer-programming` | MILP/MIP modeling with binary, integer, and continuous decision variables. | [`README`](skills/mixed-integer-programming/README.md) · [`SKILL`](skills/mixed-integer-programming/SKILL.md) |
-| [Second-Order Cone Programming Solver (SOCP)](skills/second-order-cone-programming/) · `second-order-cone-programming` | SOCP modeling and cvxpy-based conic solver workflows. | [`README`](skills/second-order-cone-programming/README.md) · [`SKILL`](skills/second-order-cone-programming/SKILL.md) |
-| [Optimization Solver Setup](skills/or-solver/) · `or-solver` | Python dependencies, installation, licenses, environment variables, and setup troubleshooting for a specified solver. | [`README`](skills/or-solver/README.md) · [`SKILL`](skills/or-solver/SKILL.md) |
-| [Convex QP Solver (OSQP)](skills/osqp-solver/) · `osqp-solver` | OSQP modeling, repeated solves, status gates, and independent verification for continuous convex QPs. | [`README`](skills/osqp-solver/README.md) · [`SKILL`](skills/osqp-solver/SKILL.md) |
-| [Optimization Problem Modeling (OptSkills)](skills/optskills/) · `optskills` | Standalone selection and use of 103 released OptSkills problem-archetype cards, with explicit upstream updates. | [`README`](skills/optskills/README.md) · [`SKILL`](skills/optskills/SKILL.md) |
+| [`cdopt-solver`](skills/cdopt-solver/) | CDOpt and manifold-constrained optimization modeling, validation, runner generation, and evidence reports. | [`README`](skills/cdopt-solver/README.md) · [`SKILL`](skills/cdopt-solver/SKILL.md) |
+| [`mip-solver`](skills/mip-solver/) | MILP/MIP modeling with binary, integer, and continuous decision variables. | [`README`](skills/mip-solver/README.md) · [`SKILL`](skills/mip-solver/SKILL.md) |
+| [`socp-solver`](skills/socp-solver/) | SOCP modeling and cvxpy-based conic solver workflows. | [`README`](skills/socp-solver/README.md) · [`SKILL`](skills/socp-solver/SKILL.md) |
+| [`solver-setup`](skills/solver-setup/) | Python dependencies, installation, licenses, environment variables, and setup troubleshooting for a specified solver. | [`README`](skills/solver-setup/README.md) · [`SKILL`](skills/solver-setup/SKILL.md) |
+| [`osqp-solver`](skills/osqp-solver/) | OSQP modeling, repeated solves, status gates, and independent verification for continuous convex QPs. | [`README`](skills/osqp-solver/README.md) · [`SKILL`](skills/osqp-solver/SKILL.md) |
+| [`optskills`](skills/optskills/) | Standalone selection and use of 103 released OptSkills problem-archetype cards, with explicit upstream updates. | [`README`](skills/optskills/README.md) · [`SKILL`](skills/optskills/SKILL.md) |
 
 `optskills` can be used on its own for modeling and solving with an available
-solver. The user or modeling skill chooses the solver; `or-solver` configures
+solver. The user or modeling skill chooses the solver; `solver-setup` configures
 that specified solver when dependency installation or license setup is needed.
 
 ## Installation
@@ -59,10 +59,10 @@ Please install these AI4Math Skills for me.
 Repository: https://github.com/VeryMath/AI4Math-Optimization.git
 Branch: main
 Skill paths:
-- skills/cdopt-optimization
-- skills/mixed-integer-programming
-- skills/second-order-cone-programming
-- skills/or-solver
+- skills/cdopt-solver
+- skills/mip-solver
+- skills/socp-solver
+- skills/solver-setup
 - skills/osqp-solver
 - skills/optskills
 
@@ -81,15 +81,21 @@ Manual fallback for Codex-style local discovery:
 git clone https://github.com/VeryMath/AI4Math-Optimization.git
 cd AI4Math-Optimization
 mkdir -p ~/.codex/skills
-ln -s "$PWD/skills/cdopt-optimization" ~/.codex/skills/cdopt-optimization
-ln -s "$PWD/skills/mixed-integer-programming" ~/.codex/skills/mixed-integer-programming
-ln -s "$PWD/skills/second-order-cone-programming" ~/.codex/skills/second-order-cone-programming
-ln -s "$PWD/skills/or-solver" ~/.codex/skills/or-solver
+ln -s "$PWD/skills/cdopt-solver" ~/.codex/skills/cdopt-solver
+ln -s "$PWD/skills/mip-solver" ~/.codex/skills/mip-solver
+ln -s "$PWD/skills/socp-solver" ~/.codex/skills/socp-solver
+ln -s "$PWD/skills/solver-setup" ~/.codex/skills/solver-setup
 ln -s "$PWD/skills/osqp-solver" ~/.codex/skills/osqp-solver
 ln -s "$PWD/skills/optskills" ~/.codex/skills/optskills
 ```
 
 If your agent uses a different local Skill directory, replace `~/.codex/skills` with that configured path.
+
+### Migrating existing installations
+
+Migration: `cdopt-optimization` → `cdopt-solver`, `mixed-integer-programming` → `mip-solver`, `second-order-cone-programming` → `socp-solver`, and `or-solver` → `solver-setup`. `osqp-solver` and `optskills` are unchanged.
+
+Remove the old installed Skill links or directories, reinstall using the new names above, and reload the agent's Skill list. Keep user projects and solver environments intact.
 
 ## Quick Start
 
@@ -103,7 +109,7 @@ cd AI4Math-Optimization
 To configure a solver already chosen by the user or modeling skill, start with:
 
 ```text
-skills/or-solver/SKILL.md
+skills/solver-setup/SKILL.md
 ```
 
 For LP modeling, start with `skills/optskills/SKILL.md`. For dedicated MIP or
@@ -111,7 +117,7 @@ SOCP workflows, use the matching package under `skills/`. For CDOpt or
 manifold-constrained tasks, start with:
 
 ```text
-skills/cdopt-optimization/SKILL.md
+skills/cdopt-solver/SKILL.md
 ```
 
 For continuous convex QPs solved with OSQP, start with:
@@ -134,12 +140,12 @@ AI4Math-Optimization/
 ├── README.zh-CN.md
 ├── SKILL.md
 └── skills/
-    ├── cdopt-optimization/
-    ├── mixed-integer-programming/
-    ├── or-solver/
+    ├── cdopt-solver/
+    ├── mip-solver/
+    ├── solver-setup/
     ├── osqp-solver/
     ├── optskills/
-    └── second-order-cone-programming/
+    └── socp-solver/
 ```
 
 Keep solver examples, scripts, references, and generated run evidence inside

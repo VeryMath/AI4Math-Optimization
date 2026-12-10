@@ -7,7 +7,7 @@ description: Use when a coding agent must model or solve a natural-language oper
 
 Use this package independently for problem modeling. It does not require the
 OptSkills training, agent, chat, or embedding system. Solver environment setup
-can use the separate `or-solver` skill as described in step 6.
+can use the separate `solver-setup` skill as described in step 6.
 
 ## Lightweight version check
 
@@ -34,8 +34,8 @@ and inspect upstream content only when the user asks to update.
    proof that the new model is correct.
 6. Choose the solver in this modeling task, honoring the user's choice, model
    requirements, and actual library and license availability. If the chosen
-   solver needs installation or configuration, use `or-solver` when available
-   (in this repository: `../or-solver/SKILL.md`). Pass the specified solver,
+   solver needs installation or configuration, use `solver-setup` when available
+   (in this repository: `../solver-setup/SKILL.md`). Pass the specified solver,
    interface, any version requirements, target Python environment, and observed
    setup error. That skill only configures the named target; solver choice and
    solving remain here. Resume after setup, using only libraries and licenses

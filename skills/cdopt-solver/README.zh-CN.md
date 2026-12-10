@@ -2,7 +2,7 @@
 
 [English](README.md) | 简体中文
 
-`cdopt-optimization` 帮助 coding agent 建模和验证 CDOpt 或流形约束优化任务。
+`cdopt-solver` 帮助 coding agent 建模和验证 CDOpt 或流形约束优化任务。
 
 ## 适合什么任务
 
@@ -22,7 +22,7 @@ Agent 应产出 modeling checkpoints、generated runners、solver summaries、co
 把下面这句话发给你的 coding agent：
 
 ```text
-请帮我安装 `cdopt-optimization` skill，链接是：https://github.com/VeryMath/AI4Math-Optimization.git。请读取包内 `SKILL.md`，安装其中声明的 Skill entrypoint，验证 `$cdopt-optimization` 可用，并告诉我是否需要重启 agent。
+请帮我安装 `cdopt-solver` skill，链接是：https://github.com/VeryMath/AI4Math-Optimization.git。请读取包内 `SKILL.md`，安装其中声明的 Skill entrypoint，验证 `$cdopt-solver` 可用，并告诉我是否需要重启 agent。
 ```
 
 如果你已经有这个 skill 仓库的本地文件夹，把链接换成本地路径即可。clone、link、配置、reload/restart 检查和验证都交给 coding agent 处理。
@@ -30,7 +30,7 @@ Agent 应产出 modeling checkpoints、generated runners、solver summaries、co
 ## 快速开始
 
 ```text
-Use $cdopt-optimization.
+Use $cdopt-solver.
 
 我有一个流形约束优化任务。请先建立 modeling_checkpoint.md，确认变量、流形类型、
 shape、objective、constraints、backend 和 solver route。不要安装依赖或运行 solver，
@@ -52,7 +52,7 @@ CDOpt 任务 -> 模型 review -> 计划 -> approve / revise / reject / skip
 ## 为什么需要 CDOpt Optimization
 
 流形优化任务很容易“差一点就对”。代码可能能跑通，但流形维度不对、后端不匹配、梯度与模型
-不一致，或者多种方法在不同随机种子和停止准则下被拿来比较。`cdopt-optimization` 为编码智能体提供
+不一致，或者多种方法在不同随机种子和停止准则下被拿来比较。`cdopt-solver` 为编码智能体提供
 一套紧凑的流程约束，用来降低这些风险。
 
 它提供：
@@ -70,7 +70,7 @@ CDOpt 任务 -> 模型 review -> 计划 -> approve / revise / reject / skip
 
 ## 证据优先的工作流
 
-`cdopt-optimization` 会在每次任务开始时先创建一个独立工作区：`outputs/{run_id}/`。本次任务的
+`cdopt-solver` 会在每次任务开始时先创建一个独立工作区：`outputs/{run_id}/`。本次任务的
 建模 checkpoint、生成代码、日志、JSON 结果、对比表和最终摘要都放在这个目录下，避免证据散落在仓库各处。
 
 ```text
@@ -143,7 +143,7 @@ NumPy Stiefel 示例、Oblique 最近相关矩阵估计、Sphere 上的 Bose-Ein
 安装完成后，新开一个对话，粘贴：
 
 ```text
-Use $cdopt-optimization.
+Use $cdopt-solver.
 ```
 
 Skill 首先只会询问交互语言：
@@ -158,12 +158,12 @@ Problem Description 卡片、依赖检查请求或 comparison plan 请求都可�
 ## 仓库结构
 
 ```text
-skills/cdopt-optimization/
+skills/cdopt-solver/
 ├── SKILL.md                              # Skill 指令
 ├── agents/openai.yaml                    # 智能体接口元数据
 ├── references/
 │   ├── INDEX.md                          # 渐进式披露的导航
-│   ├── example_prompts.md                # 可直接粘贴的 $cdopt-optimization 提示词
+│   ├── example_prompts.md                # 可直接粘贴的 $cdopt-solver 提示词
 │   ├── cdopt_official_examples.md        # 实现模板
 │   ├── few_shots/cdopt_official_pairs.md # 官方“问题-代码”对
 │   └── problem-descriptions/             # 本地 Problem Description 卡片
@@ -178,18 +178,18 @@ skills/cdopt-optimization/
 
 ```bash
 # 安全的依赖探测：不安装、不运行求解器
-python3 skills/cdopt-optimization/scripts/check_cdopt_environment.py --json
+python3 skills/cdopt-solver/scripts/check_cdopt_environment.py --json
 
 # 生成极小的 Stiefel 字典学习 runner
-python3 skills/cdopt-optimization/scripts/write_stiefel_dictionary_runner.py \
+python3 skills/cdopt-solver/scripts/write_stiefel_dictionary_runner.py \
   --output-dir .local/cdopt-runs/dictionary_learning_torch_scipy
 
 # 生成极小的 PyTorch 约束层训练 runner
-python3 skills/cdopt-optimization/scripts/write_constrained_layer_runner.py \
+python3 skills/cdopt-solver/scripts/write_constrained_layer_runner.py \
   --output-dir .local/cdopt-runs/constrained_layer_torch
 
 # 生成极小的 PyTorch RNN/LSTM 训练 runner
-python3 skills/cdopt-optimization/scripts/write_constrained_rnn_runner.py \
+python3 skills/cdopt-solver/scripts/write_constrained_rnn_runner.py \
   --output-dir .local/cdopt-runs/constrained_rnn_torch
 ```
 
