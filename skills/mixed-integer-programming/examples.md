@@ -9,11 +9,14 @@
 安装依赖：`python -m pip install scipy numpy`。使用 SciPy MILP 接口及 HiGHS 求解器。SciPy 默认最小化，因此模型使用负目标；报告将目标和界转换回最大化方向。
 
 ```python
+from time import perf_counter
+
 import numpy as np
 from scipy.optimize import Bounds, LinearConstraint, milp
 
 values = np.array([8, 6, 5, 4], dtype=float)
 weights = np.array([4, 3, 2, 2], dtype=float)
+started = perf_counter()
 result = milp(
     c=-values,
     integrality=np.ones(4),
@@ -21,6 +24,7 @@ result = milp(
     constraints=LinearConstraint(weights[None, :], -np.inf, 6),
     options={"mip_rel_gap": 0.0},
 )
+elapsed_seconds = perf_counter() - started
 if result.x is None:
     raise RuntimeError(result.message)
 x = result.x
@@ -34,7 +38,7 @@ if not np.isclose(objective, -result.fun, rtol=0, atol=tol):
     raise ValueError("Objective mismatch")
 print({"status": result.status, "message": result.message, "objective": objective,
        "x": x.tolist(), "integer_error": integer_error, "constraint_error": constraint_error,
-       "best_bound": -result.mip_dual_bound, "mip_gap": result.mip_gap})
+       "best_bound": -result.mip_dual_bound, "mip_gap": result.mip_gap, "elapsed_seconds": elapsed_seconds})
 if result.status != 0 or not np.isclose(objective, 13.0, rtol=0, atol=tol):
     raise ValueError("Expected optimum 13 was not established")
 ```
@@ -54,6 +58,8 @@ if result.status != 0 or not np.isclose(objective, 13.0, rtol=0, atol=tol):
 二进制变量 x[i,j] 表示员工 i 是否承担任务 j，每行、每列的变量和均为 1。
 
 ```python
+from time import perf_counter
+
 import numpy as np
 from scipy.optimize import Bounds, LinearConstraint, milp
 
@@ -62,9 +68,11 @@ n = len(cost)
 rows = np.eye(n).repeat(n, axis=1)
 cols = np.tile(np.eye(n), (1, n))
 A = np.vstack([rows, cols])
+started = perf_counter()
 result = milp(c=cost.ravel(), integrality=np.ones(n*n),
               bounds=Bounds(0, 1), constraints=LinearConstraint(A, 1, 1),
               options={"mip_rel_gap": 0.0})
+elapsed_seconds = perf_counter() - started
 if result.x is None:
     raise RuntimeError(result.message)
 x = result.x.reshape(n, n)
@@ -80,7 +88,7 @@ if not np.isclose(objective, result.fun, rtol=0, atol=tol):
     raise ValueError("Objective mismatch")
 print({"status": result.status, "message": result.message, "objective": objective,
        "x": x.tolist(), "integer_error": integer_error, "constraint_error": constraint_error,
-       "best_bound": result.mip_dual_bound, "mip_gap": result.mip_gap})
+       "best_bound": result.mip_dual_bound, "mip_gap": result.mip_gap, "elapsed_seconds": elapsed_seconds})
 if result.status != 0 or not np.isclose(objective, 5.0, rtol=0, atol=tol):
     raise ValueError("Expected optimum 5 was not established")
 ```
