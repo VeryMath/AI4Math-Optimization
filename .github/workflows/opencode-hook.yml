@@ -24,12 +24,18 @@ jobs:
           node-version: '22'
       - name: Check JavaScript syntax
         run: node --check hooks/opencode/index.js
-      - name: Install target OpenCode host
-        run: npm install -g opencode-ai@2.5.0
+      - name: Install the verified OpenCode V2.5.0 release
+        run: |
+          mkdir -p .verification/opencode-bin
+          curl -fL --retry 2 https://github.com/anomalyco/opencode/releases/download/v2.5.0/opencode-linux-x64-baseline.tar.gz -o .verification/opencode-bin/opencode.tar.gz
+          echo "2f98ccdfaeb230b02cefc2088cf550bd35bc4e25118d1e4def4da953acd3e128  .verification/opencode-bin/opencode.tar.gz" | sha256sum -c -
+          tar -xzf .verification/opencode-bin/opencode.tar.gz -C .verification/opencode-bin
       - name: Load the plugin in OpenCode without model credentials
         run: |
-          mkdir -p .verification/opencode-hook/.opencode/plugins
-          ln -s "$PWD/hooks/opencode" .verification/opencode-hook/.opencode/plugins/verymath-version
+          mkdir -p .verification/opencode-hook
+          printf '{"plugins":[{"package":"%s"}]}\n' "$PWD/hooks/opencode" > .verification/opencode-hook/opencode.json
+          host="$PWD/.verification/opencode-bin/opencode"
+          "$host" --version
           cd .verification/opencode-hook
-          opencode plugin list --standalone | tee plugins.txt
+          "$host" plugin list --standalone | tee plugins.txt
           grep -F 'verymath.skill-version' plugins.txt

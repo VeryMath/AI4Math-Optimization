@@ -1,6 +1,6 @@
 import { Plugin } from "@opencode/plugin";
 import { execFile } from "node:child_process";
-import { readFileSync, realpathSync } from "node:fs";
+import { existsSync, readFileSync, realpathSync } from "node:fs";
 import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
@@ -63,7 +63,9 @@ export default Plugin.define({
       const output = event.result.output;
       if (!output || typeof output.directory !== "string" ||
           typeof output.content !== "string" || !isAbsolute(output.directory)) return;
-      const file = realpathSync(join(output.directory, "SKILL.md"));
+      const candidate = join(output.directory, "SKILL.md");
+      if (!existsSync(candidate)) return;
+      const file = realpathSync(candidate);
       const source = sources.find(item => isInside(item.root, file) &&
         Object.hasOwn(item.manifest.skills, relative(item.root, file).split(sep).join("/")));
       if (!source) return;
