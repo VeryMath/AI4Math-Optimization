@@ -329,8 +329,10 @@ min  0.5 * ||y - X beta||_2^2 + lambda * sum_g w_g * ||beta_g||_2
 
 ```
 min  t0 + lambda * sum_g w_g * t_g
-s.t. ||y - X beta||_2 <= t0
+s.t. ||[sqrt(2)*(y-X beta), t0-1]||_2 <= t0+1
      ||beta_g||_2 <= t_g,  for each group g
+
+第一项平方展开等价于 t0 >= 0.5 * ||y-X beta||_2^2。
 ```
 
 ### 代码实现
@@ -359,14 +361,33 @@ objective = cvx.Minimize(t0 + lam * cvx.sum(
     [group_weights[i] * t[i] for i in range(len(groups))]
 ))
 
-constraints = [cvx.SOC(t0, y - X @ beta)]  # 残差锥
+constraints = [cvx.SOC(t0 + 1, cvx.hstack([np.sqrt(2) * (y - X @ beta), t0 - 1]))]
 for i, g in enumerate(groups):
     constraints.append(cvx.SOC(t[i], beta[g]))  # 每组系数锥
 
 prob = cvx.Problem(objective, constraints)
-prob.solve(solver=cvx.ECOS)
+prob.solve(solver=cvx.CLARABEL)
 
 print(f"status: {prob.status}")
+if prob.status != cvx.OPTIMAL or beta.value is None:
+    raise RuntimeError(f"SOCP solve failed: {prob.status}")
+original_objective = 0.5 * np.linalg.norm(y - X @ beta.value)**2 + lam * sum(
+    group_weights[i] * np.linalg.norm(beta.value[g]) for i, g in enumerate(groups)
+)
+if not np.isclose(original_objective, prob.value, rtol=1e-5, atol=1e-6):
+    raise ValueError("Original objective and cone objective differ")
+if any(np.max(con.violation()) > 1e-6 for con in constraints):
+    raise ValueError("Cone constraint violation")
+reference_beta = cvx.Variable(p)
+reference = cvx.Problem(cvx.Minimize(
+    0.5 * cvx.sum_squares(y - X @ reference_beta) + lam * sum(
+        group_weights[i] * cvx.norm(reference_beta[g], 2) for i, g in enumerate(groups)
+    )
+))
+reference.solve(solver=cvx.CLARABEL)
+if reference.status != cvx.OPTIMAL or not np.isclose(reference.value, original_objective, rtol=1e-5, atol=1e-6):
+    raise ValueError("Direct Group Lasso model does not match the SOCP result")
+print(f"original objective: {original_objective:.8f}")
 print(f"beta: {beta.value.round(3)}")
 print(f"非零组: {[i for i, g in enumerate(groups) if np.linalg.norm(beta.value[g]) > 1e-4]}")
 ```
@@ -420,7 +441,7 @@ constraints = [
 prob = cvx.Problem(objective, constraints)
 prob.solve(solver=cvx.COPT)
 print(f"status: {prob.status}")
-print(f"worst-case risk: {prob.value:.4f}")
+print(f"worst-case variance: {prob.value**2:.4f}")
 print(f"weights: {w.value}")
 ```
 
@@ -559,7 +580,7 @@ for i, D_e in enumerate(D_list):
 | `||x||_2 <= t` | `(x, t) in Q` (标准锥) | 基本锥约束 |
 | `x^T Q x <= t^2`, Q >= 0 | `||L^T x||_2 <= t` (L = Cholesky(Q)) | 投资组合风险 |
 | `x^2 <= y z`, y,z >= 0 | `||[2x, y-z]||_2 <= y+z` (旋转锥) | 双曲约束 |
-| `t >= 1/x`, x >= 0 | `||[sqrt(2), x-t]||_2 <= x+t` | 倒数约束 |
+| `t >= 1/x`, x > 0 | `||[2, x-t]||_2 <= x+t` | 倒数约束 |
 | `sqrt(x1 * x2 * ... * xk)` | 多个旋转锥组合 | 几何平均 |
 | `||x||_1 <= t` | 多个线性约束（非锥） | L1 正则化 |
 | `sum_i ||x_i||_2 <= t` | 多个锥约束之和 | Group Lasso |
