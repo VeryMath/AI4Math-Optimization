@@ -36,7 +36,7 @@ package that matches the problem class.
 
 Each Skill directory matches the `name` in its `SKILL.md`; solver Skills use the `-solver` suffix, and environment setup uses `solver-setup`.
 
-| Package | Use it for | Start here |
+| Skill&nbsp;Package&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Use it for | Start here |
 | --- | --- | --- |
 | [`cdopt-solver`](skills/cdopt-solver/) | CDOpt and manifold-constrained optimization modeling, validation, runner generation, and evidence reports. | [`README`](skills/cdopt-solver/README.md) · [`SKILL`](skills/cdopt-solver/SKILL.md) |
 | [`mip-solver`](skills/mip-solver/) | MILP/MIP modeling with binary, integer, and continuous decision variables. | [`README`](skills/mip-solver/README.md) · [`SKILL`](skills/mip-solver/SKILL.md) |
