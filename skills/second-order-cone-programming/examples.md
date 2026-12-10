@@ -366,7 +366,7 @@ for i, g in enumerate(groups):
     constraints.append(cvx.SOC(t[i], beta[g]))  # 每组系数锥
 
 prob = cvx.Problem(objective, constraints)
-prob.solve(solver=cvx.ECOS)
+prob.solve(solver=cvx.CLARABEL)
 
 print(f"status: {prob.status}")
 if prob.status != cvx.OPTIMAL or beta.value is None:
@@ -384,7 +384,7 @@ reference = cvx.Problem(cvx.Minimize(
         group_weights[i] * cvx.norm(reference_beta[g], 2) for i, g in enumerate(groups)
     )
 ))
-reference.solve(solver=cvx.ECOS)
+reference.solve(solver=cvx.CLARABEL)
 if reference.status != cvx.OPTIMAL or not np.isclose(reference.value, original_objective, rtol=1e-5, atol=1e-6):
     raise ValueError("Direct Group Lasso model does not match the SOCP result")
 print(f"original objective: {original_objective:.8f}")
