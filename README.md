@@ -21,6 +21,8 @@ manifold-constrained optimization.
 
 ## Changelog
 
+- **2026-12-21** — Correct the Sharpe ratio, chance constraint and worst-case variance examples and test all ten SOCP models.
+
 - **2026-12-10** — Add a host-independent Skill Version Check Protocol with Git Tree SHA update checks, local-change protection, research task version records, and CI validation.
 - **2026-12-10** — Corrected SOCP formulations, added verified MIP examples, and standardized solver Skill directory and invocation names. [#11](https://github.com/VeryMath/AI4Math-Optimization/pull/11) · [#12](https://github.com/VeryMath/AI4Math-Optimization/pull/12)
 

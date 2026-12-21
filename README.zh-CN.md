@@ -20,6 +20,8 @@
 
 ## 更新记录
 
+- **2026-12-21** — 修正夏普比率、概率约束与最差情况方差模型，运行全部十个 SOCP 示例并检查求解状态。
+
 - **2026-12-10** — 增加统一的 Skill 版本检查规范，基于 Git Tree SHA 检查更新，保护本地修改并记录科研任务版本，提供 CI 验证。
 - **2026-12-10** — 修正 SOCP 数学模型，补充经过验证的 MIP 示例，统一求解类 Skill 的目录与调用名称。 [#11](https://github.com/VeryMath/AI4Math-Optimization/pull/11) · [#12](https://github.com/VeryMath/AI4Math-Optimization/pull/12)
 

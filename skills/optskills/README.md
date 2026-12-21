@@ -19,8 +19,8 @@ Give this prompt to your coding agent:
 
 > Install `skills/optskills` from the GitHub repository
 > `VeryMath/AI4Math-Optimization`. Install only this standalone Skill. Detect
-> the skill directory used by the current coding agent, link or copy the
-> package there, and verify that `optskills` is discoverable. Report the
+> the skill directory used by the current coding agent. Keep the full Git checkout,
+> link the package there and verify discovery and version checks. Report the
 > installed path, whether a restart is needed, and one test prompt.
 
 The coding agent should clone or update the repository, locate the correct

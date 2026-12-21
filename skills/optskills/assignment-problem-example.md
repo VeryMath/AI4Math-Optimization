@@ -15,8 +15,8 @@ supports Skills:
 ```text
 Install skills/optskills from the GitHub repository
 VeryMath/AI4Math-Optimization. Install only this standalone Skill. Detect the
-skill directory used by the current coding agent, link or copy the package,
-and verify that a new session can discover optskills. Report:
+skill directory used by the current coding agent. Keep the full Git checkout,
+link the package and verify discovery and version checks in a new session. Report:
 1. where the repository is stored;
 2. where the Skill is installed;
 3. whether discovery was verified;

@@ -207,16 +207,11 @@ constraints = [
     cvx.SOC(t, F @ x + g),   # ||F@x+g||_2 <= t
 ]
 
-# CLARABEL（开源首选）
+# 只调用本次选定且可用的后端
 prob = cvx.Problem(objective, constraints)
 prob.solve(solver=cvx.CLARABEL)
-
-# COPT（商业首选，需 License）
-prob.solve(solver=cvx.COPT)
-
-# ECOS（开源备选）
-prob.solve(solver=cvx.ECOS)
-
+if prob.status != cvx.OPTIMAL or x.value is None:
+    raise RuntimeError(f"请核查求解状态 {prob.status}")
 print(prob.status, prob.value, x.value)
 ```
 
@@ -240,11 +235,15 @@ constraints = [
 
 prob = cvx.Problem(objective, constraints)
 prob.solve(solver=cvx.COPT)  # 或 cvx.ECOS, cvx.SCS, cvx.MOSEK
-
+if prob.status != cvx.OPTIMAL or x.value is None:
+    raise RuntimeError(f"请核查求解状态 {prob.status}")
 print(prob.status, prob.value, x.value)
 ```
 
 ## 求解状态（对用户说明）
+
+先检查求解状态。仅在状态为 `optimal` 且解向量可用时读取变量，按原模型复算目标值和约束。
+遇到预期的不可行情形，报告状态和数学依据后结束。精度不足、提前终止或求解出错时，保留具体原因，不能据此判定不可行。
 
 - `optimal`：存在有限最优解。
 - `infeasible`：可行域为空——约束矛盾。

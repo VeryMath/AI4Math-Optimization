@@ -13,8 +13,8 @@ Coding Agent：
 
 ```text
 请从 GitHub 仓库 VeryMath/AI4Math-Optimization 安装 skills/optskills。
-只安装这个独立 Skill。请自动判断当前 Coding Agent 使用的技能目录，完成
-链接或复制，验证新会话能否发现 optskills，并告诉我：
+只安装这个独立 Skill。请保留完整 Git 仓库，将包链接到当前 Agent 的技能目录，
+验证新会话能否发现 optskills 和核验版本，并告诉我：
 1. 仓库保存在哪里；
 2. Skill 安装在哪里；
 3. 是否验证成功；
