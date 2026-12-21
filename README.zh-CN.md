@@ -19,8 +19,8 @@
 </p>
 
 ## 更新记录
-
 - **2026-12-21** — 新增对偶、近端映射和迭代收敛性分析及精确算例。
+
 - **2026-12-10** — 增加统一的 Skill 版本检查规范，基于 Git Tree SHA 检查更新，保护本地修改并记录科研任务版本，提供 CI 验证。
 - **2026-12-10** — 修正 SOCP 数学模型，补充经过验证的 MIP 示例，统一求解类 Skill 的目录与调用名称。 [#11](https://github.com/VeryMath/AI4Math-Optimization/pull/11) · [#12](https://github.com/VeryMath/AI4Math-Optimization/pull/12)
 
