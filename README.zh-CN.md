@@ -8,7 +8,7 @@
 [English](README.md) · [贡献者](CONTRIBUTORS.md) · [技能包](#技能包) · [安装](#安装) · [快速开始](#快速开始) · [安全边界](#安全边界)
 
 ![version](https://img.shields.io/badge/version-0.1.0-blue)
-![skills](https://img.shields.io/badge/skills-6-2ea44f)
+![skills](https://img.shields.io/badge/skills-8-2ea44f)
 ![license](https://img.shields.io/badge/license-MIT-green)
 
 </div>
@@ -20,6 +20,7 @@
 
 ## 更新记录
 
+- **2026-12-21** — 新增对偶、近端映射和迭代收敛性分析及精确算例。
 - **2026-12-10** — 增加统一的 Skill 版本检查规范，基于 Git Tree SHA 检查更新，保护本地修改并记录科研任务版本，提供 CI 验证。
 - **2026-12-10** — 修正 SOCP 数学模型，补充经过验证的 MIP 示例，统一求解类 Skill 的目录与调用名称。 [#11](https://github.com/VeryMath/AI4Math-Optimization/pull/11) · [#12](https://github.com/VeryMath/AI4Math-Optimization/pull/12)
 
@@ -35,6 +36,8 @@
 
 | Skill&nbsp;名称&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | 适用任务 | 入口 |
 | --- | --- | --- |
+| [optimization-derivation](skills/optimization-derivation/) | 推导对偶问题、KKT 条件和近端算子 | [二次规划](skills/optimization-derivation/README.zh-CN.md) |
+| [convergence-analysis](skills/convergence-analysis/) | 分析步长、收敛速度和边界情形 | [收缩映射](skills/convergence-analysis/README.zh-CN.md) |
 | [`cdopt-solver`](skills/cdopt-solver/) | CDOpt 和流形约束优化建模、验证、runner 生成和证据报告。 | [`README`](skills/cdopt-solver/README.md) · [`SKILL`](skills/cdopt-solver/SKILL.md) |
 | [`mip-solver`](skills/mip-solver/) | 含 binary、integer 和 continuous 变量的 MILP/MIP 建模。 | [`README`](skills/mip-solver/README.md) · [`SKILL`](skills/mip-solver/SKILL.md) |
 | [`socp-solver`](skills/socp-solver/) | SOCP 建模和基于 cvxpy 的锥优化求解流程。 | [`README`](skills/socp-solver/README.md) · [`SKILL`](skills/socp-solver/SKILL.md) |
@@ -54,6 +57,8 @@
 仓库：https://github.com/VeryMath/AI4Math-Optimization.git
 分支：main
 Skill 路径：
+- skills/optimization-derivation
+- skills/convergence-analysis
 - skills/cdopt-solver
 - skills/mip-solver
 - skills/socp-solver
@@ -76,6 +81,8 @@ Codex 风格本地 discovery 的手工 fallback：
 git clone https://github.com/VeryMath/AI4Math-Optimization.git
 cd AI4Math-Optimization
 mkdir -p ~/.codex/skills
+ln -s "$PWD/skills/optimization-derivation" ~/.codex/skills/optimization-derivation
+ln -s "$PWD/skills/convergence-analysis" ~/.codex/skills/convergence-analysis
 ln -s "$PWD/skills/cdopt-solver" ~/.codex/skills/cdopt-solver
 ln -s "$PWD/skills/mip-solver" ~/.codex/skills/mip-solver
 ln -s "$PWD/skills/socp-solver" ~/.codex/skills/socp-solver
@@ -127,19 +134,7 @@ skills/optskills/SKILL.md
 
 ## 仓库结构
 
-```text
-AI4Math-Optimization/
-├── README.md
-├── README.zh-CN.md
-├── SKILL.md
-└── skills/
-    ├── cdopt-solver/
-    ├── mip-solver/
-    ├── solver-setup/
-    ├── osqp-solver/
-    ├── optskills/
-    └── socp-solver/
-```
+[仓库入口](SKILL.md)按任务选择[技能包](skills/)。链接入口时保留完整仓库，在[版本清单](scripts/skill-version.json)中查看源文件和共享依赖。
 
 求解器示例、脚本、references 和生成的运行证据应放在所属技能包内。
 

@@ -9,7 +9,7 @@ manifold-constrained optimization.
 [中文说明](README.zh-CN.md) · [Contributors](CONTRIBUTORS.md) · [Skill packages](#skill-packages) · [Installation](#installation) · [Quick start](#quick-start) · [Security model](#security-and-scope)
 
 ![version](https://img.shields.io/badge/version-0.1.0-blue)
-![skills](https://img.shields.io/badge/skills-6-2ea44f)
+![skills](https://img.shields.io/badge/skills-8-2ea44f)
 ![license](https://img.shields.io/badge/license-MIT-green)
 
 </div>
@@ -21,6 +21,7 @@ manifold-constrained optimization.
 
 ## Changelog
 
+- **2026-12-21** — Add duality, proximal and convergence checks with exact examples.
 - **2026-12-10** — Add a host-independent Skill Version Check Protocol with Git Tree SHA update checks, local-change protection, research task version records, and CI validation.
 - **2026-12-10** — Corrected SOCP formulations, added verified MIP examples, and standardized solver Skill directory and invocation names. [#11](https://github.com/VeryMath/AI4Math-Optimization/pull/11) · [#12](https://github.com/VeryMath/AI4Math-Optimization/pull/12)
 
@@ -39,6 +40,8 @@ Each Skill directory matches the `name` in its `SKILL.md`; solver Skills use the
 
 | Skill&nbsp;Package&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Use it for | Start here |
 | --- | --- | --- |
+| [optimization-derivation](skills/optimization-derivation/) | Derive duals, KKT conditions and proximity operators | [Exact QP](skills/optimization-derivation/README.md) |
+| [convergence-analysis](skills/convergence-analysis/) | Analyze step sizes, rates and boundary behavior | [Contraction](skills/convergence-analysis/README.md) |
 | [`cdopt-solver`](skills/cdopt-solver/) | CDOpt and manifold-constrained optimization modeling, validation, runner generation, and evidence reports. | [`README`](skills/cdopt-solver/README.md) · [`SKILL`](skills/cdopt-solver/SKILL.md) |
 | [`mip-solver`](skills/mip-solver/) | MILP/MIP modeling with binary, integer, and continuous decision variables. | [`README`](skills/mip-solver/README.md) · [`SKILL`](skills/mip-solver/SKILL.md) |
 | [`socp-solver`](skills/socp-solver/) | SOCP modeling and cvxpy-based conic solver workflows. | [`README`](skills/socp-solver/README.md) · [`SKILL`](skills/socp-solver/SKILL.md) |
@@ -60,6 +63,8 @@ Please install these AI4Math Skills for me.
 Repository: https://github.com/VeryMath/AI4Math-Optimization.git
 Branch: main
 Skill paths:
+- skills/optimization-derivation
+- skills/convergence-analysis
 - skills/cdopt-solver
 - skills/mip-solver
 - skills/socp-solver
@@ -82,6 +87,8 @@ Manual fallback for Codex-style local discovery:
 git clone https://github.com/VeryMath/AI4Math-Optimization.git
 cd AI4Math-Optimization
 mkdir -p ~/.codex/skills
+ln -s "$PWD/skills/optimization-derivation" ~/.codex/skills/optimization-derivation
+ln -s "$PWD/skills/convergence-analysis" ~/.codex/skills/convergence-analysis
 ln -s "$PWD/skills/cdopt-solver" ~/.codex/skills/cdopt-solver
 ln -s "$PWD/skills/mip-solver" ~/.codex/skills/mip-solver
 ln -s "$PWD/skills/socp-solver" ~/.codex/skills/socp-solver
@@ -135,19 +142,7 @@ skills/optskills/SKILL.md
 
 ## Repository Layout
 
-```text
-AI4Math-Optimization/
-├── README.md
-├── README.zh-CN.md
-├── SKILL.md
-└── skills/
-    ├── cdopt-solver/
-    ├── mip-solver/
-    ├── solver-setup/
-    ├── osqp-solver/
-    ├── optskills/
-    └── socp-solver/
-```
+The [router](SKILL.md) selects a package under [skills](skills/). Keep the full checkout when linking an entrypoint. The [version manifest](scripts/skill-version.json) lists source paths and shared dependencies.
 
 Keep solver examples, scripts, references, and generated run evidence inside
 the package that owns them.

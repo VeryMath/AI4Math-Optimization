@@ -5,6 +5,8 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 EXPECTED = {
+    "optimization-derivation",
+    "convergence-analysis",
     "cdopt-solver",
     "mip-solver",
     "socp-solver",

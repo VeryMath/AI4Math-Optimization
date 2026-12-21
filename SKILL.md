@@ -18,6 +18,9 @@ Use this repository as a routing layer for optimization workflows.
 
 ## Packages
 
+- [optimization-derivation](skills/optimization-derivation/SKILL.md) for duals, KKT systems and proximal operators.
+- [convergence-analysis](skills/convergence-analysis/SKILL.md) for iteration rates, parameter regimes and endpoint checks.
+
 - `skills/cdopt-solver/`: CDOpt and manifold-constrained optimization
   modeling, validation, and runner generation. Read `SKILL.md`, README,
   references, and scripts before use.

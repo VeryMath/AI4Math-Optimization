@@ -3,6 +3,8 @@
   "ref": "main",
   "skills": {
     "SKILL.md": ".",
+    "skills/optimization-derivation/SKILL.md": "skills/optimization-derivation",
+    "skills/convergence-analysis/SKILL.md": "skills/convergence-analysis",
     "skills/cdopt-solver/SKILL.md": "skills/cdopt-solver",
     "skills/mip-solver/SKILL.md": "skills/mip-solver",
     "skills/optskills/SKILL.md": "skills/optskills",
