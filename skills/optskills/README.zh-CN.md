@@ -17,7 +17,7 @@ cluster 卡片，也不包含 `ingredients.json`。选中的卡片及其相对�
 
 > 请从 GitHub 仓库 `VeryMath/AI4Math-Optimization` 安装
 > `skills/optskills`。只安装这个独立 Skill，自动判断当前 Coding Agent
-> 的技能目录，完成链接或复制并验证能否发现 `optskills`。最后告诉我安装
+> 的技能目录，保留完整 Git 仓库并链接该包，检查入口和版本。最后告诉我安装
 > 路径、是否需要重启，并给出一个测试提示词。
 
 Coding Agent 应负责克隆或更新仓库、找到当前环境的技能目录、完成安装并

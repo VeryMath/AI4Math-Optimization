@@ -39,7 +39,9 @@ constraints = [
     x >= 0,
 ]
 prob = cvx.Problem(objective, constraints)
-prob.solve(solver=cvx.COPT)
+prob.solve(solver=cvx.CLARABEL)
+if prob.status != cvx.OPTIMAL or x.value is None:
+    raise RuntimeError(f"求解未通过检查，状态为 {prob.status}")
 print(prob.status, prob.value, x.value)
 ```
 
@@ -93,7 +95,9 @@ constraints = [
 ]
 
 prob = cvx.Problem(objective, constraints)
-prob.solve(solver=cvx.COPT)
+prob.solve(solver=cvx.CLARABEL)
+if prob.status != cvx.OPTIMAL or w.value is None:
+    raise RuntimeError(f"求解未通过检查，状态为 {prob.status}")
 print(f"status: {prob.status}, risk: {prob.value:.4f}")
 print(f"weights: {w.value}")
 ```
@@ -113,18 +117,20 @@ s.t. sum(w) == 1,  w >= 0
 
 ### 转化方法
 
-最大化夏普比率等价于求解以下 SOCP：
+设协方差矩阵正定，且存在超额收益为正的可行组合。令 `a = mu - r_f * 1`，
+并令 `y = w / (a^T w)`。此时超额收益归一化为 1，原问题等价于
 
 ```
 min  t
-s.t. ||L^T w||_2 <= t
-     mu^T w - r_f = 1
-     sum(w) == kappa,  w >= 0
+s.t. ||L^T y||_2 <= t
+     a^T y = 1
+     y >= 0
 ```
 
-更简洁的方式是用二分法搜索。
+用 `w = y / sum(y)` 恢复原权重，最大夏普比率为 `1 / t`。
+若所有资产的超额收益均不为正，此变换不适用。
 
-### cvxpy 建模（二分法）
+### cvxpy 建模与复核
 
 ```python
 import numpy as np
@@ -137,25 +143,21 @@ Sigma = np.array([[0.01, 0.002, 0.001],
 L = np.linalg.cholesky(Sigma)
 rf = 0.03  # 无风险利率
 
-# 二分法搜索最大夏普比率
-lo, hi = 0.0, 3.0
-for _ in range(20):
-    gamma = (lo + hi) / 2  # 当前尝试的夏普比率
-    w = cvx.Variable(3)
-    objective = cvx.Minimize(cvx.norm(L.T @ w))
-    constraints = [
-        cvx.sum(w) == 1,
-        w >= 0,
-        mu @ w - rf >= gamma * cvx.norm(L.T @ w),
-    ]
-    prob = cvx.Problem(objective, constraints)
-    prob.solve(solver=cvx.ECOS)
-    if prob.status == "optimal":
-        lo = gamma  # 可行，尝试更大值
-    else:
-        hi = gamma  # 不可行，尝试更小值
-
-optimal_sharpe = (lo + hi) / 2
+a = mu - rf
+if np.max(a) <= 0:
+    raise ValueError("不存在超额收益为正的组合")
+y = cvx.Variable(len(mu), nonneg=True)
+prob = cvx.Problem(cvx.Minimize(cvx.norm(L.T @ y)), [a @ y == 1])
+prob.solve(solver=cvx.CLARABEL)
+if prob.status != cvx.OPTIMAL or y.value is None:
+    raise RuntimeError(f"求解未通过检查，状态为 {prob.status}")
+w = y.value / y.value.sum()
+optimal_sharpe = (mu @ w - rf) / np.sqrt(w @ Sigma @ w)
+if (w.min() < -1e-7 or abs(w.sum() - 1) > 1e-7
+        or abs(a @ y.value - 1) > 1e-7
+        or not np.isclose(optimal_sharpe, 1 / prob.value, rtol=1e-6)):
+    raise ValueError("夏普比率或权重未通过复核")
+print(f"组合权重: {w}")
 print(f"最大夏普比率: {optimal_sharpe:.4f}")
 ```
 
@@ -208,7 +210,9 @@ constraints = [
 ]
 
 prob = cvx.Problem(objective, constraints)
-prob.solve(solver=cvx.COPT)
+prob.solve(solver=cvx.CLARABEL)
+if prob.status != cvx.OPTIMAL or x.value is None:
+    raise RuntimeError(f"求解未通过检查，状态为 {prob.status}")
 print(f"status: {prob.status}, obj: {prob.value:.4f}")
 print(f"x: {x.value}")
 ```
@@ -236,13 +240,15 @@ import cvxpy as cvx
 x = cvx.Variable(2)
 objective = cvx.Minimize(2*x[0] + x[1])
 constraints = [
-    cvx.SOC(3, cvx.vstack([x[0] - 1, x[1] - 2])),
-    cvx.SOC(2, cvx.vstack([x[0] + 1, x[1] - 1])),
+    cvx.SOC(3, cvx.hstack([x[0] - 1, x[1] - 2])),
+    cvx.SOC(2, cvx.hstack([x[0] + 1, x[1] - 1])),
     x[0] + 2*x[1] >= 5,
     x >= 0,
 ]
 prob = cvx.Problem(objective, constraints)
-prob.solve(solver=cvx.COPT)
+prob.solve(solver=cvx.CLARABEL)
+if prob.status != cvx.OPTIMAL or x.value is None:
+    raise RuntimeError(f"求解未通过检查，状态为 {prob.status}")
 print(f"status: {prob.status}, obj: {prob.value:.4f}")
 print(f"x: {x.value}")
 ```
@@ -267,14 +273,19 @@ s.t. Prob(r^T w <= alpha) <= beta
 mu^T w + Phi^{-1}(beta) * sqrt(w^T Sigma w) >= alpha
 ```
 
-其中 beta <= 0.5 时 Phi^{-1}(beta) 为负值，对应锥约束：
+当 `0 < beta <= 0.5` 时，`Phi^{-1}(beta)` 非正，对应的锥约束为
 
 ```
 mu^T w + Phi^{-1}(beta) * t >= alpha
 ||L^T w||_2 <= t
 ```
 
-### 具体数值
+### 不可行性与求解状态
+
+本例的收益阈值为零。由 Cauchy–Schwarz 不等式，
+`mu^T w / sqrt(w^T Sigma w) <= sqrt(mu^T Sigma^{-1} mu) = sqrt(79/59)`。
+权重 `(285, 157, 140) / 582` 达到上界，最低亏损概率约为 12.36%，超过 5%。
+因此预期状态为 `infeasible`。达到概率下界的权重也不满足原题要求。
 
 ```python
 import numpy as np
@@ -304,11 +315,14 @@ constraints = [
 ]
 
 prob = cvx.Problem(objective, constraints)
-prob.solve(solver=cvx.COPT)
-print(f"status: {prob.status}")
-print(f"max return: {prob.value:.4f}")
-print(f"weights: {w.value}")
-print(f"risk (std): {t.value:.4f}")
+prob.solve(solver=cvx.CLARABEL)
+direction = np.linalg.solve(Sigma, mu)
+min_probability = norm.cdf(-np.sqrt(mu @ direction))
+if np.min(direction) < 0 or min_probability <= beta:
+    raise ValueError("本例的不可行性证明不成立")
+if prob.status != cvx.INFEASIBLE:
+    raise RuntimeError(f"预期不可行，求解器返回 {prob.status}")
+print(f"{prob.status}，最低亏损概率为 {min_probability:.2%}，超过上限 {beta:.2%}")
 ```
 
 ---
@@ -398,14 +412,17 @@ print(f"非零组: {[i for i, g in enumerate(groups) if np.linalg.norm(beta.valu
 
 ### 问题描述
 
-当协方差矩阵本身不确定时（只知道在一个椭球内），最小化最差情况下的组合风险：
+设协方差矩阵在以 `Sigma_0` 为中心、半径为 `delta` 的 Frobenius 范数球内，
+且保持半正定。要求预期收益至少为 9%，最小化最差情况下的组合方差。
 
 ```
 min  max_{Sigma in U}  w^T Sigma w
 s.t. sum(w) == 1,  w >= 0
+     mu^T w >= 0.09
 ```
 
-设协方差矩阵的估计值为 `Sigma_0`，不确定半径为 `delta`，则 worst-case 风险有解析形式：
+由矩阵内积的 Cauchy–Schwarz 不等式，扰动
+`delta * w w^T / ||w||_2^2` 达到上界。最差情况下的方差为
 
 ```
 w^T Sigma_0 w + delta * ||w||_2^2
@@ -428,20 +445,27 @@ w = cvx.Variable(3)
 L = np.linalg.cholesky(Sigma_0)
 t = cvx.Variable()
 
-augmented_matrix = cvx.vstack([L.T @ w, np.sqrt(delta) * w])
+augmented_vector = cvx.hstack([L.T @ w, np.sqrt(delta) * w])
 
 objective = cvx.Minimize(t)
 constraints = [
-    cvx.SOC(t, augmented_matrix),
+    cvx.SOC(t, augmented_vector),
     mu @ w >= 0.09,
     cvx.sum(w) == 1,
     w >= 0,
 ]
 
 prob = cvx.Problem(objective, constraints)
-prob.solve(solver=cvx.COPT)
+prob.solve(solver=cvx.CLARABEL)
+if prob.status != cvx.OPTIMAL or w.value is None:
+    raise RuntimeError(f"求解未通过检查，状态为 {prob.status}")
+variance = w.value @ Sigma_0 @ w.value + delta * (w.value @ w.value)
+if (w.value.min() < -1e-7 or abs(w.value.sum() - 1) > 1e-7
+        or mu @ w.value < 0.09 - 1e-7
+        or not np.isclose(variance, prob.value**2, rtol=1e-6, atol=1e-9)):
+    raise ValueError("权重、收益或方差未通过复核")
 print(f"status: {prob.status}")
-print(f"worst-case variance: {prob.value**2:.4f}")
+print(f"worst-case variance: {variance:.8f}")
 print(f"weights: {w.value}")
 ```
 
@@ -490,8 +514,9 @@ constraints = [
 ]
 
 prob = cvx.Problem(objective, constraints)
-prob.solve(solver=cvx.ECOS)
-
+prob.solve(solver=cvx.CLARABEL)
+if prob.status != cvx.OPTIMAL or x.value is None or t.value is None:
+    raise RuntimeError(f"求解未通过检查，状态为 {prob.status}")
 print(f"status: {prob.status}")
 print(f"fit error ||Ax-b||_2 = {t.value[0]:.6f}")
 print(f"regularization ||x||_2 = {np.linalg.norm(x.value):.4f} <= {M_reg}")
@@ -544,8 +569,9 @@ for D_e in D_list:
     constraints.append(cvx.SOC(sigma_y, D_e @ sigma))
 
 prob = cvx.Problem(objective, constraints)
-prob.solve(solver=cvx.ECOS)
-
+prob.solve(solver=cvx.CLARABEL)
+if prob.status != cvx.OPTIMAL or sigma.value is None or lam.value is None:
+    raise RuntimeError(f"求解未通过检查，状态为 {prob.status}")
 print(f"status: {prob.status}")
 print(f"collapse multiplier lambda* = {lam.value[0]:.6f}")
 print(f"stress: {sigma.value}")
