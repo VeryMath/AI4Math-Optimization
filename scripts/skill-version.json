@@ -1,6 +1,17 @@
 {
   "repository": "VeryMath/AI4Math-Optimization",
   "ref": "main",
+  "schema_version": 2,
+  "packages": {
+    "skills/optimization-derivation": {"id":"optimization-derivation","version":"0.1.0-preview.1","channel":"preview","result_impact":"none","change":"Register exact duality and prox checks.","checks":["python skills/optimization-derivation/scripts/derive.py"]},
+    "skills/convergence-analysis": {"id":"convergence-analysis","version":"0.1.0-preview.1","channel":"preview","result_impact":"none","change":"Register the contraction example.","checks":["python skills/convergence-analysis/scripts/metric.py"]},
+    "skills/cdopt-solver": {"id":"cdopt-solver","version":"0.1.0-preview.1","channel":"preview","result_impact":"none","change":"Record former cdopt-optimization name.","aliases":["cdopt-optimization"],"checks":["python -m unittest discover -s tests -p test_cdopt_skill_shape.py"]},
+    "skills/mip-solver": {"id":"mip-solver","version":"0.1.0-preview.1","channel":"preview","result_impact":"none","change":"Record former mixed-integer-programming name.","aliases":["mixed-integer-programming"],"checks":["python -m unittest discover -s tests -p test_documented_model_examples.py -k mip"]},
+    "skills/optskills": {"id":"optskills","version":"0.1.0-preview.1","channel":"preview","result_impact":"none","change":"Track the bundled upstream card revision separately.","runtime":{"card_source":"fujiwaranoM0kou/OptSkills","card_commit":"d9e14300df4b499529c74ea1981e2c1aba0628b8"},"checks":["python -m unittest discover -s tests -p test_skill_names.py"]},
+    "skills/osqp-solver": {"id":"osqp-solver","version":"0.1.0-preview.1","channel":"preview","result_impact":"none","change":"Register solution and infeasibility examples.","checks":["python -m unittest discover -s tests -p test_osqp_solver_skill.py -k test_infeasibility_certificates_verify"]},
+    "skills/socp-solver": {"id":"socp-solver","version":"0.1.0-preview.1","channel":"preview","result_impact":"none","change":"Record former second-order-cone-programming name.","aliases":["second-order-cone-programming"],"checks":["python -m unittest discover -s tests -p test_documented_model_examples.py -k test_group_lasso_cone"]},
+    "skills/solver-setup": {"id":"solver-setup","version":"0.1.0-preview.1","channel":"preview","result_impact":"none","change":"Record former or-solver name.","aliases":["or-solver"],"checks":["python -m unittest discover -s tests -p test_skill_names.py"]}
+  },
   "skills": {
     "SKILL.md": ".",
     "skills/optimization-derivation/SKILL.md": "skills/optimization-derivation",
